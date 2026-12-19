@@ -21,3 +21,4 @@ payload:
   - PROCESS-NAME,HYP.exe
   - PROCESS-NAME,deadlock.exe
   - PROCESS-NAME,PioneerGame.exe
+  - PROCESS-NAME,xmodhub.exe
