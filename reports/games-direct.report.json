@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
   "source_repository": "MetaCubeX/meta-rules-dat",
-  "source_ref": "461790d18a151728e834979aad03cb29e256d181",
+  "source_ref": "d03eb1d1a9bf8daa5017c98c02595cf00b24d31c",
   "source_sha256": {
-    "category-games.list": "20cb05e8dbe9a15fcc6721eb669c019b26667e30d33975a315377f080cb0f0ff",
+    "category-games.list": "cec9ef53a782bfb515714a9ff5127fc60ba1b15264d6ba56bb23c590b641a89b",
     "itchio.list": "a4d2a75d7d1469fb459248eed4da8e94732a8e2b7b196bc1d5ec8ab62635df6c",
-    "supercell.list": "5bef9037c4894260e7ef1279cf8fe405f88b208811bae6b448fc809ae9babc27",
-    "wbgames.list": "6e3c803e3b6771360335ac5f96e33b69dfb801719dfa10186d1c3f8371c57ac1"
+    "supercell.list": "012595d73ee7135f89736ba8f7a9c4eafec3052cc2259950dbf615e88d1254ab",
+    "wbgames.list": "270cef64c5e6f785d88d2ebf057e928e4012d792e413f695bf5f12fdf1cb7e49"
   },
   "base_file": "category-games.list",
-  "base_count": 1144,
+  "base_count": 1216,
   "exclude_files": {
     "itchio.list": 2,
     "supercell.list": 23,
     "wbgames.list": 6
   },
   "excluded_count": 31,
-  "output_count": 1113,
-  "added_count": 0,
-  "removed_count": 0,
-  "output_sha256": "d329ddb100f02314408e63e7943de74b87ac510099303957063ddf0cfdc3a84e",
-  "mrs_sha256": "c77a3207479ac9d3fb78024183fd3784b1ecd3b4c27c48e80840ef214e86e93b",
-  "mrs_roundtrip_order_preserved": false
+  "output_count": 1185,
+  "added_count": 75,
+  "removed_count": 3,
+  "output_sha256": "070f16c313384039a4558563503f934bc489ccd11f2eead73ebc3aab12242cd5",
+  "mrs_sha256": "1477366d447b5428351005177e2e4cdf4901f1d7fe948ff3629e4d01e3931eda",
+  "mrs_roundtrip_order_preserved": true
 }
