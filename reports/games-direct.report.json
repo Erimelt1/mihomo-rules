@@ -15,11 +15,14 @@
     "supercell.list": 23,
     "wbgames.list": 6
   },
-  "excluded_count": 31,
-  "output_count": 1113,
+  "exclude_domains": {
+    "prismlauncher.org": 1
+  },
+  "excluded_count": 32,
+  "output_count": 1112,
   "added_count": 0,
-  "removed_count": 0,
-  "output_sha256": "d329ddb100f02314408e63e7943de74b87ac510099303957063ddf0cfdc3a84e",
-  "mrs_sha256": "c77a3207479ac9d3fb78024183fd3784b1ecd3b4c27c48e80840ef214e86e93b",
+  "removed_count": 1,
+  "output_sha256": "00c228cd9b26bfc6602706dc55ee07b0560ee478c2792a6f158b1e868ddfc793",
+  "mrs_sha256": "f411f0eaea3820681bfb3c9e31bb6fa5153997a161ba43a72268975982b1122a",
   "mrs_roundtrip_order_preserved": false
 }

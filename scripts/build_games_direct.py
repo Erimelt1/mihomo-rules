@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Build a filtered games-direct list and optionally its Mihomo MRS.
 
 The script does not access the network. A caller must fetch every allowlisted
@@ -141,6 +142,7 @@ def build(
 
     base_file = policy.get("base_file")
     exclude_files = policy.get("exclude_files")
+    exclude_domains = policy.get("exclude_domains", [])
     guards = policy.get("guards")
     if not isinstance(base_file, str) or not base_file or Path(base_file).name != base_file:
         raise BuildError("policy base_file must be one plain file name")
@@ -151,6 +153,17 @@ def build(
         or len(exclude_files) != len(set(exclude_files))
     ):
         raise BuildError("policy exclude_files must be unique plain file names")
+    if not isinstance(exclude_domains, list):
+        raise BuildError("policy exclude_domains must be a list of domain names")
+    domain_exclusions: dict[str, int] = {}
+    for index, domain in enumerate(exclude_domains, start=1):
+        if not isinstance(domain, str) or domain.startswith("+."):
+            raise BuildError("policy exclude_domains must contain bare domain names")
+        validate_rule(domain, policy_path, index)
+        domain = domain.lower()
+        if domain in domain_exclusions:
+            raise BuildError(f"duplicate policy exclude_domains entry: {domain}")
+        domain_exclusions[domain] = 0
     if not isinstance(guards, dict):
         raise BuildError("policy guards must be an object")
 
@@ -173,6 +186,15 @@ def build(
             raise BuildError(f"exclusion files overlap; {file_name}: {sample}")
         exclusion_sets[file_name] = rules
         excluded_union.update(rules)
+
+    for domain in domain_exclusions:
+        for rule in base_rules:
+            if rule in excluded_union:
+                continue
+            host = rule.removeprefix("+.").lower()
+            if host == domain or host.endswith("." + domain):
+                excluded_union.add(rule)
+                domain_exclusions[domain] += 1
 
     output_rules = [rule for rule in base_rules if rule not in excluded_union]
     check_range(
@@ -238,6 +260,7 @@ def build(
             "base_file": base_file,
             "base_count": len(base_rules),
             "exclude_files": {name: len(values) for name, values in exclusion_sets.items()},
+            "exclude_domains": domain_exclusions,
             "excluded_count": len(excluded_union),
             "output_count": len(output_rules),
             "added_count": len(added),
