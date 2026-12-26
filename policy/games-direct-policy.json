@@ -7,6 +7,9 @@
     "supercell.list",
     "wbgames.list"
   ],
+  "exclude_domains": [
+    "prismlauncher.org"
+  ],
   "guards": {
     "base_min": 1000,
     "base_max": 1600,

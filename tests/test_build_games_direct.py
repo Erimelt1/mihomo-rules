@@ -109,6 +109,32 @@ class GamesDirectBuilderTests(unittest.TestCase):
             self.assertEqual(output.read_text(encoding="utf-8"), "sentinel\n")
             self.assertEqual(report.read_text(encoding="utf-8"), "sentinel\n")
 
+    def test_domain_exclusion_covers_subdomains_and_can_be_absent_upstream(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source, policy = self.make_tree(root)
+            data = json.loads(policy.read_text(encoding="utf-8"))
+            data["exclude_domains"] = ["prismlauncher.org", "absent.example"]
+            policy.write_text(json.dumps(data), encoding="utf-8")
+            with (source / "category-games.list").open("a", encoding="utf-8") as stream:
+                stream.write(
+                    "+.prismlauncher.org\nmeta.prismlauncher.org\n"
+                    "+.cdn.prismlauncher.org\n+.notprismlauncher.org\n"
+                )
+            output = root / "output.list"
+            report = build(
+                policy_path=policy,
+                source_dir=source,
+                source_ref=SOURCE_REF,
+                output_list=output,
+                report_path=root / "report.json",
+            )
+            self.assertEqual(
+                output.read_text(encoding="utf-8").splitlines(),
+                ["+.direct.example", "+.modrinth.com", "+.notprismlauncher.org"],
+            )
+            self.assertEqual(report["exclude_domains"], {"prismlauncher.org": 3, "absent.example": 0})
+
     def test_duplicate_in_base_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
