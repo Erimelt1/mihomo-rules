@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "source_repository": "MetaCubeX/meta-rules-dat",
-  "source_ref": "461790d18a151728e834979aad03cb29e256d181",
+  "source_ref": "f7d4039bdf0e2f62242dbf6822330e3c05f77df5",
   "source_sha256": {
-    "category-games.list": "20cb05e8dbe9a15fcc6721eb669c019b26667e30d33975a315377f080cb0f0ff",
+    "category-games.list": "254fd6a67789bd70acc95ea225fa7806f36060bf5eb9562174ae746cd48bb332",
     "itchio.list": "a4d2a75d7d1469fb459248eed4da8e94732a8e2b7b196bc1d5ec8ab62635df6c",
-    "supercell.list": "5bef9037c4894260e7ef1279cf8fe405f88b208811bae6b448fc809ae9babc27",
-    "wbgames.list": "6e3c803e3b6771360335ac5f96e33b69dfb801719dfa10186d1c3f8371c57ac1"
+    "supercell.list": "012595d73ee7135f89736ba8f7a9c4eafec3052cc2259950dbf615e88d1254ab",
+    "wbgames.list": "270cef64c5e6f785d88d2ebf057e928e4012d792e413f695bf5f12fdf1cb7e49"
   },
   "base_file": "category-games.list",
-  "base_count": 1144,
+  "base_count": 1220,
   "exclude_files": {
     "itchio.list": 2,
     "supercell.list": 23,
@@ -19,10 +19,10 @@
     "prismlauncher.org": 1
   },
   "excluded_count": 32,
-  "output_count": 1112,
-  "added_count": 0,
-  "removed_count": 1,
-  "output_sha256": "00c228cd9b26bfc6602706dc55ee07b0560ee478c2792a6f158b1e868ddfc793",
-  "mrs_sha256": "f411f0eaea3820681bfb3c9e31bb6fa5153997a161ba43a72268975982b1122a",
-  "mrs_roundtrip_order_preserved": false
+  "output_count": 1188,
+  "added_count": 79,
+  "removed_count": 3,
+  "output_sha256": "3de2d46ba3ab282464f6db8bb47729fc787106736fe6a75d1a6e4d3338db9534",
+  "mrs_sha256": "a56f7249ae46322d37650b64781f4580ac454e237bbfc8a64639ef27dec256eb",
+  "mrs_roundtrip_order_preserved": true
 }
